@@ -17,20 +17,20 @@
     ],
     "require": {
         "php": "^8.2",
-        "spatie/laravel-package-tools": "^1.14.0",
-        "illuminate/contracts": "^11|^12",
         "doctrine/dbal": "^3.6|^4",
+        "illuminate/contracts": "^11.0|^12.0|^13.0",
         "laravel/prompts": "^0.3",
-        "symfony/yaml": "^6.0|^7.0"
+        "spatie/laravel-package-tools": "^1.14.0",
+        "symfony/yaml": "^6.0|^7.0|^8.0"
     },
     "require-dev": {
+        "larastan/larastan": "^2.0|^3.0",
         "laravel/pint": "^1.0",
         "nunomaduro/collision": "^8.4",
-        "larastan/larastan": "^2.0.1",
-        "orchestra/testbench": "^9|^10",
-        "pestphp/pest": "^3.0",
-        "pestphp/pest-plugin-arch": "^3.0",
-        "pestphp/pest-plugin-laravel": "^3.0"
+        "orchestra/testbench": "^9.0|^10.0|^11.0",
+        "pestphp/pest": "^3.0|^4.0",
+        "pestphp/pest-plugin-arch": "^3.0|^4.0",
+        "pestphp/pest-plugin-laravel": "^3.0|^4.0"
     },
     "autoload": {
         "psr-4": {

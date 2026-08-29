@@ -2,7 +2,7 @@
 
 use Iambateman\Speedrun\Tests\TestCase;
 
-uses(TestCase::class)->in('Feature', 'Unit');
+uses(TestCase::class)->in('Feature');
 
 // Custom expectations for feature testing
 expect()->extend('toBeValidFeatureName', function () {

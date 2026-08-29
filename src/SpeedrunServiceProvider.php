@@ -3,14 +3,8 @@
 namespace Iambateman\Speedrun;
 
 use Iambateman\Speedrun\Commands\CleanupCommand;
-use Iambateman\Speedrun\Commands\DemoCommand;
-use Iambateman\Speedrun\Commands\DescribeCommand;
-use Iambateman\Speedrun\Commands\DiscoverCommand;
-use Iambateman\Speedrun\Commands\ExecuteCommand;
 use Iambateman\Speedrun\Commands\FeatureInitCommand;
-use Iambateman\Speedrun\Commands\IndicateDemoPresenceCommand;
 use Iambateman\Speedrun\Commands\InstallCommand;
-use Iambateman\Speedrun\Commands\SpeedrunCommand;
 use Illuminate\Support\Collection;
 use Spatie\LaravelPackageTools\Package;
 use Spatie\LaravelPackageTools\PackageServiceProvider;
