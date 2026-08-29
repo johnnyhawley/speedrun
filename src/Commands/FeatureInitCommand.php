@@ -134,27 +134,29 @@ class FeatureInitCommand extends Command
 
     private function getWipDirectory(): string
     {
-        $directory = config('speedrun.directory', '_docs');
-        
-        // If the directory is already absolute, use it as-is
-        if (str_starts_with($directory, '/')) {
-            return $directory . '/wip';
-        }
-        
-        return base_path($directory . '/wip');
+        return $this->resolveDirectoryPath('wip');
     }
 
     private function getCompletedDirectory(): string
     {
-        $directory = config('speedrun.directory', '_docs');
-        
-        // If the directory is already absolute, use it as-is
-        if (str_starts_with($directory, '/')) {
-            return $directory . '/features';
-        }
-        
-        return base_path($directory . '/features');
+        return $this->resolveDirectoryPath('features');
     }
 
+    private function resolveDirectoryPath(string $subdir): string
+    {
+        $directory = config('speedrun.directory', '_docs');
 
+        if ($this->isAbsolutePath($directory)) {
+            return rtrim($directory, DIRECTORY_SEPARATOR.'/').DIRECTORY_SEPARATOR.$subdir;
+        }
+
+        return base_path($directory.DIRECTORY_SEPARATOR.$subdir);
+    }
+
+    private function isAbsolutePath(string $path): bool
+    {
+        return str_starts_with($path, '/')
+            || (bool) preg_match('#^[A-Za-z]:[\\\\/]#', $path)
+            || str_starts_with($path, '\\\\');
+    }
 }

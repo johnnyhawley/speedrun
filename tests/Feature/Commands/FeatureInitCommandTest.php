@@ -1,63 +1,50 @@
 <?php
 
-use Iambateman\Speedrun\Commands\FeatureInitCommand;
-use Iambateman\Speedrun\Services\DirectoryManager;
 use Illuminate\Support\Facades\File;
-use Iambateman\Speedrun\Tests\TestCase;
 
-class FeatureInitCommandTest extends TestCase
-{
+use function Pest\Laravel\artisan;
 
-    /** @test */
-    public function it_creates_feature_directory_and_markdown_file()
-    {
+describe('FeatureInitCommand', function () {
+
+    it('creates feature directory and markdown file', function () {
         $slug = 'test-feature';
-        
-        $this->artisan('speedrun:feature:init', ['slug' => $slug])
+
+        artisan('speedrun:feature:init', ['slug' => $slug])
             ->assertExitCode(0);
 
-        // Verify directory was created
-        $featurePath = $this->testBasePath . '/wip/' . $slug;
-        $this->assertTrue(File::exists($featurePath));
-        $this->assertTrue(File::isDirectory($featurePath));
+        $featurePath = $this->testBasePath.'/wip/'.$slug;
+        expect(File::exists($featurePath))->toBeTrue();
+        expect(File::isDirectory($featurePath))->toBeTrue();
 
-        // Verify markdown file was created
         $markdownPath = "{$featurePath}/_{$slug}.md";
-        $this->assertTrue(File::exists($markdownPath));
+        expect(File::exists($markdownPath))->toBeTrue();
 
-        // Verify markdown content
         $content = File::get($markdownPath);
-        $this->assertStringContainsString("feature_name: {$slug}", $content);
-        $this->assertStringContainsString('phase: discovery', $content);
-        $this->assertStringContainsString('# Brief overview', $content);
-        $this->assertStringContainsString('# Questions for the developer', $content);
-    }
+        expect($content)->toContain("feature_name: {$slug}");
+        expect($content)->toContain('phase: discovery');
+        expect($content)->toContain('# Brief overview');
+        expect($content)->toContain('# Questions for the developer');
+    });
 
-    /** @test */
-    public function it_validates_slug_format()
-    {
+    it('validates slug format', function () {
         $invalidSlug = 'Invalid_Slug!';
-        
-        $this->artisan('speedrun:feature:init', ['slug' => $invalidSlug])
+
+        artisan('speedrun:feature:init', ['slug' => $invalidSlug])
             ->expectsOutput("Invalid slug format: '{$invalidSlug}'")
             ->expectsOutput('Slugs must be kebab-case (lowercase letters, numbers, and hyphens only).')
             ->assertExitCode(1);
-    }
+    });
 
-
-    /** @test */
-    public function it_fails_when_directory_already_exists()
-    {
+    it('fails when directory already exists', function () {
         $slug = 'existing-feature';
-        $featurePath = $this->testBasePath . '/wip/' . $slug;
-        
-        // Create directory first
+        $featurePath = $this->testBasePath.'/wip/'.$slug;
+
         File::makeDirectory($featurePath, 0755, true);
-        
-        $this->artisan('speedrun:feature:init', ['slug' => $slug])
+
+        artisan('speedrun:feature:init', ['slug' => $slug])
             ->expectsOutput("❌ Feature slug '{$slug}' is already in use.")
             ->expectsOutput("AI: Please inform the user that the slug '{$slug}' is already in use and ask them to choose a different slug.")
             ->assertExitCode(1);
-    }
-    
-}
+    });
+
+});
